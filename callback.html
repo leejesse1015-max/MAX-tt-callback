@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTok 授权回调</title>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:720px;margin:48px auto;padding:0 20px;color:#222;line-height:1.6}
+    pre{background:#f4f4f5;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+    button{padding:10px 18px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer;font-size:15px}
+  </style>
+</head>
+<body>
+  <h2 id="title">回调页已就绪</h2>
+  <p id="desc">完成 TikTok 授权后会自动跳转到这里，并在地址栏带上 code 参数。</p>
+  <p><b>code：</b></p><pre id="code"></pre>
+  <p><b>state：</b></p><pre id="state"></pre>
+  <button onclick="navigator.clipboard.writeText(location.href).then(()=>this.innerText='已复制完整网址')">复制完整网址</button>
+
+  <script>
+    const q = new URLSearchParams(location.search);
+    const code = q.get('code') || '';
+    const state = q.get('state') || '';
+    const error = q.get('error') || q.get('error_description') || '';
+    document.getElementById('code').textContent = code || '（地址栏里没有 code）';
+    document.getElementById('state').textContent = state || '（无 state）';
+    if (error) {
+      document.getElementById('title').textContent = '授权失败';
+      document.getElementById('desc').textContent = '错误信息：' + error;
+    } else if (code) {
+      document.getElementById('title').textContent = '授权成功';
+      document.getElementById('desc').textContent = '请立即复制下面的完整网址（或 code）发给助手，code 很快过期且只能用一次。';
+    }
+  </script>
+</body>
+</html>
